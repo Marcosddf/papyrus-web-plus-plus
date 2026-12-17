@@ -6,6 +6,8 @@
   Les xmi:id sont les identifiants des elements du modele Papyrus Web.
   Le diagramme de classes « DomaineFerroviaire » n'est pas inclus : ce fichier
   decrit le modele semantique.
+  Les commentaires n'utilisent pas la sequence interdite de deux tirets : la
+  notation des associations est ecrite avec les caracteres ◆ et ──.
 -->
 <uml:Model xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML" xmi:id="3be1d08f-7619-4fef-a68e-af7e40434415" name="Model">
   <packageImport xmi:type="uml:PackageImport" xmi:id="a43ba61a-c603-4bb4-a92f-004c05340ca8">
@@ -29,7 +31,7 @@
 
   <packagedElement xmi:type="uml:Class" xmi:id="c29a60d2-70e9-484a-ab50-7f361028d626" name="Quai">
     <ownedAttribute xmi:type="uml:Property" xmi:id="a1fd6f2a-d9a9-4cd7-a47c-ae649ac481d6" name="numero" type="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Integer"/>
-    <ownedAttribute xmi:type="uml:Property" xmi:id="9905c40f-6824-4652-a969-be9da381fbda" name="longueur" type="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Real"/>
+    <ownedAttribute xmi:type="uml:Property" xmi:id="9905c40f-6824-46c9-a969-be9da381fbda" name="longueur" type="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Real"/>
   </packagedElement>
 
   <packagedElement xmi:type="uml:Class" xmi:id="6d5ba08f-fe96-4a8d-8caa-413e923d0107" name="Train">
@@ -76,7 +78,7 @@
 
   <!-- ===================== Associations (domaine ferroviaire) ===================== -->
 
-  <!-- Gare (1) *-- (1..*) Quai -->
+  <!-- Gare (1) ◆── (1..*) Quai -->
   <packagedElement xmi:type="uml:Association" xmi:id="e3be4b92-626c-4834-94e4-3c16d2c47d8e" name="comporte" memberEnd="e27a7f09-2fc2-4daa-9005-a51ac411774b 54326404-ab48-475f-8cb3-b3cdc1a67960">
     <ownedEnd xmi:type="uml:Property" xmi:id="e27a7f09-2fc2-4daa-9005-a51ac411774b" name="quais" type="c29a60d2-70e9-484a-ab50-7f361028d626" aggregation="composite">
       <lowerValue xmi:type="uml:LiteralInteger" xmi:id="5678346f-739c-46de-8191-8d33f784a7d0" value="1"/>
@@ -85,7 +87,7 @@
     <ownedEnd xmi:type="uml:Property" xmi:id="54326404-ab48-475f-8cb3-b3cdc1a67960" name="gare" type="6f9ab243-cd9f-413c-b0d0-5affdb0b2e11"/>
   </packagedElement>
 
-  <!-- Gare (0..*) -- (0..*) Voie -->
+  <!-- Gare (0..*) ── (0..*) Voie -->
   <packagedElement xmi:type="uml:Association" xmi:id="e9dad592-4989-4f2e-9731-3b540df4e744" name="dessert" memberEnd="07a4de6c-be0a-4fcf-941a-50c04c1d1dba 285503a1-bc32-47d0-8704-4316a7b00947">
     <ownedEnd xmi:type="uml:Property" xmi:id="07a4de6c-be0a-4fcf-941a-50c04c1d1dba" name="gares" type="6f9ab243-cd9f-413c-b0d0-5affdb0b2e11">
       <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="6a8684ec-caf9-48bc-a191-f38a73daddc1" value="-1"/>
@@ -95,7 +97,7 @@
     </ownedEnd>
   </packagedElement>
 
-  <!-- Train (1) *-- (1..*) Wagon -->
+  <!-- Train (1) ◆── (1..*) Wagon -->
   <packagedElement xmi:type="uml:Association" xmi:id="2bbb695d-dc75-4761-80a4-bd70053a61a9" name="comporte" memberEnd="e8d5f215-d1db-405a-892e-1d1ffa03c2c3 b78c120a-70b0-46ae-a0f5-bcc2196b9186">
     <ownedEnd xmi:type="uml:Property" xmi:id="e8d5f215-d1db-405a-892e-1d1ffa03c2c3" name="wagons" type="255cda8a-25e3-417e-9fc7-11c85b2b6840" aggregation="composite">
       <lowerValue xmi:type="uml:LiteralInteger" xmi:id="dae80b39-9701-4f32-8e46-fdf0bf7f0afc" value="1"/>
@@ -104,13 +106,13 @@
     <ownedEnd xmi:type="uml:Property" xmi:id="b78c120a-70b0-46ae-a0f5-bcc2196b9186" name="train" type="6d5ba08f-fe96-4a8d-8caa-413e923d0107"/>
   </packagedElement>
 
-  <!-- Train (1) *-- (1) Locomotive -->
+  <!-- Train (1) ◆── (1) Locomotive -->
   <packagedElement xmi:type="uml:Association" xmi:id="d4d4ef88-47c4-4fa3-8bf6-996fa9dfb279" name="estTractePar" memberEnd="b09aa4f1-8400-4e45-bdd9-f5d31bf5f753 083924fb-a878-4750-a36f-8fdc94bcb6af">
     <ownedEnd xmi:type="uml:Property" xmi:id="b09aa4f1-8400-4e45-bdd9-f5d31bf5f753" name="locomotive" type="9467fe5a-9d4d-45ae-8ef5-499f80066a7d" aggregation="composite"/>
     <ownedEnd xmi:type="uml:Property" xmi:id="083924fb-a878-4750-a36f-8fdc94bcb6af" name="train" type="6d5ba08f-fe96-4a8d-8caa-413e923d0107"/>
   </packagedElement>
 
-  <!-- Conducteur (1) -- (0..*) Train -->
+  <!-- Conducteur (1) ── (0..*) Train -->
   <packagedElement xmi:type="uml:Association" xmi:id="29e852bd-9535-46d3-91cb-1f16fc3839ee" name="conduit" memberEnd="4cecabb8-b307-437b-9080-963ae23f0a8b 3ecbdbce-07c2-499b-9a67-62cf8d972192">
     <ownedEnd xmi:type="uml:Property" xmi:id="4cecabb8-b307-437b-9080-963ae23f0a8b" name="trains" type="6d5ba08f-fe96-4a8d-8caa-413e923d0107">
       <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="fabae019-82f7-437c-9995-b67d7be41334" value="-1"/>
@@ -118,7 +120,7 @@
     <ownedEnd xmi:type="uml:Property" xmi:id="3ecbdbce-07c2-499b-9a67-62cf8d972192" name="conducteur" type="909c57dd-3921-4395-af02-1190b6fe2e89"/>
   </packagedElement>
 
-  <!-- Train (1) -- (0..*) Horaire -->
+  <!-- Train (1) ── (0..*) Horaire -->
   <packagedElement xmi:type="uml:Association" xmi:id="8e202e3e-4443-4d2a-b4b6-d2434a3595c9" name="concerne" memberEnd="4bacc479-d58d-424f-94e0-bd44f9ab26f9 d297ca9e-75d7-4323-971c-e479ec6999d5">
     <ownedEnd xmi:type="uml:Property" xmi:id="4bacc479-d58d-424f-94e0-bd44f9ab26f9" name="train" type="6d5ba08f-fe96-4a8d-8caa-413e923d0107"/>
     <ownedEnd xmi:type="uml:Property" xmi:id="d297ca9e-75d7-4323-971c-e479ec6999d5" name="horaires" type="ff15c3c5-4349-40ab-a24e-6f80b7a3c725">
@@ -126,7 +128,7 @@
     </ownedEnd>
   </packagedElement>
 
-  <!-- Gare (1..*) -- (0..*) Horaire -->
+  <!-- Gare (1..*) ── (0..*) Horaire -->
   <packagedElement xmi:type="uml:Association" xmi:id="4817f281-803b-419a-874f-4e8ac9037180" name="dessert" memberEnd="fe25138f-985e-48db-8b5b-4d738b1f84b5 94f4e981-86b7-4357-82f1-1ab88ec93fb4">
     <ownedEnd xmi:type="uml:Property" xmi:id="fe25138f-985e-48db-8b5b-4d738b1f84b5" name="gares" type="6f9ab243-cd9f-413c-b0d0-5affdb0b2e11">
       <lowerValue xmi:type="uml:LiteralInteger" xmi:id="903260ea-21d4-4ffb-b615-266b181de030" value="1"/>
@@ -137,7 +139,7 @@
     </ownedEnd>
   </packagedElement>
 
-  <!-- Passager (1) *-- (1..*) Billet -->
+  <!-- Passager (1) ◆── (1..*) Billet -->
   <packagedElement xmi:type="uml:Association" xmi:id="25792ddb-7171-43c1-a7d2-220890742e8a" name="detient" memberEnd="606638c6-3e16-4917-98f8-6277efce20ae 5912c43b-4f4a-43eb-8eb4-fc0b802dc692">
     <ownedEnd xmi:type="uml:Property" xmi:id="606638c6-3e16-4917-98f8-6277efce20ae" name="billets" type="fcb78a81-ba1f-4d00-b9a0-b0c1c96c4a8e" aggregation="composite">
       <lowerValue xmi:type="uml:LiteralInteger" xmi:id="6fffb672-b85f-4e30-a149-e63cef23be5a" value="1"/>
@@ -146,7 +148,7 @@
     <ownedEnd xmi:type="uml:Property" xmi:id="5912c43b-4f4a-43eb-8eb4-fc0b802dc692" name="passager" type="76a83f89-cb2f-4cad-87ce-615c3f6663cc"/>
   </packagedElement>
 
-  <!-- Horaire (1) -- (0..*) Billet -->
+  <!-- Horaire (1) ── (0..*) Billet -->
   <packagedElement xmi:type="uml:Association" xmi:id="92a3f34b-3abb-44fa-81dc-035784d6e86f" name="reserve" memberEnd="ae50d25e-c940-4ffc-a25e-1e0bde9c9311 6d01b325-ded6-4245-b89f-0f75ada51450">
     <ownedEnd xmi:type="uml:Property" xmi:id="ae50d25e-c940-4ffc-a25e-1e0bde9c9311" name="horaire" type="ff15c3c5-4349-40ab-a24e-6f80b7a3c725"/>
     <ownedEnd xmi:type="uml:Property" xmi:id="6d01b325-ded6-4245-b89f-0f75ada51450" name="billets" type="fcb78a81-ba1f-4d00-b9a0-b0c1c96c4a8e">
